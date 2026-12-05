@@ -1,0 +1,30 @@
+<Window x:Class="HomeLibrary.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:HomeLibrary.ViewModels"
+        xmlns:views="clr-namespace:HomeLibrary.Views"
+        Title="Каталог домашней библиотеки" Height="560" Width="980"
+        MinHeight="460" MinWidth="760" WindowStartupLocation="CenterScreen">
+
+    <!-- Какой ViewModel соответствует какому экрану -->
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:BookListViewModel}">
+            <views:BookListView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BookEditViewModel}">
+            <views:BookEditView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Верхнее меню навигации -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8" >
+            <Button Content="← Назад" Command="{Binding GoBackCommand}" Padding="12,4" Margin="0,0,16,0"/>
+            <Button Content="Список книг" Command="{Binding ShowBooksCommand}" Padding="12,4" Margin="0,0,8,0"/>
+            <Button Content="Добавить книгу" Command="{Binding AddBookCommand}" Padding="12,4"/>
+        </StackPanel>
+
+        <!-- Текущий экран -->
+        <ContentControl Content="{Binding CurrentViewModel}"/>
+    </DockPanel>
+</Window>
