@@ -3,7 +3,7 @@ using System.Windows;
 namespace HomeLibrary.Services;
 
 /// <summary>
-/// WPF-реализация диалогов на основе MessageBox
+/// WPF-реализация диалогов на основе MessageBox вспл окна
 /// </summary>
 public class WpfDialogService : IDialogService
 {

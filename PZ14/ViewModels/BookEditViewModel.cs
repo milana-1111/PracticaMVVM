@@ -78,7 +78,8 @@ public partial class BookEditViewModel : ObservableObject
     }
 
     [RelayCommand(CanExecute = nameof(CanSave))]
-    private void Save()
+   
+    private async Task Save()
     {
         string? error = ValidateForm();
         if (error != null)
@@ -90,28 +91,38 @@ public partial class BookEditViewModel : ObservableObject
         int year = int.Parse(YearText);
         int pages = int.Parse(PagesText);
 
-        if (_editingBook == null)
+        try
         {
-            _repository.Add(new Book
+            if (_editingBook == null)
             {
-                Title = Title.Trim(),
-                Author = Author.Trim(),
-                Year = year,
-                Pages = pages,
-                IsRead = IsRead
-            });
-        }
-        else
-        {
-            _editingBook.Title = Title.Trim();
-            _editingBook.Author = Author.Trim();
-            _editingBook.Year = year;
-            _editingBook.Pages = pages;
-            _editingBook.IsRead = IsRead;
-            _repository.Update(_editingBook);
-        }
+                await _repository.AddAsync(new Book
+                {
+                    Title = Title.Trim(),
+                    Author = Author.Trim(),
+                    Year = year,
+                    Pages = pages,
+                    IsRead = IsRead
+                });
+            }
+            else
+            {
+                // редактируем копию: на экране объект изменится только после сохранения в базе
+                Book updated = _editingBook.Copy();
+                updated.Title = Title.Trim();
+                updated.Author = Author.Trim();
+                updated.Year = year;
+                updated.Pages = pages;
+                updated.IsRead = IsRead;
 
-        _navigation.GoBack();
+                await _repository.UpdateAsync(updated);
+            }
+
+            _navigation.GoBack();
+        }
+        catch (Exception ex)
+        {
+            _dialogService.ShowError("Не удалось сохранить книгу: " + ex.Message, "Ошибка базы данных");
+        }
     }
 
     private bool CanSave()

@@ -23,4 +23,26 @@ public partial class Book : ObservableObject
 
     [ObservableProperty]
     private bool _isRead;
+
+    public Book Copy()
+    {
+        return new Book
+        {
+            Id = Id,
+            Title = Title,
+            Author = Author,
+            Year = Year,
+            Pages = Pages,
+            IsRead = IsRead
+        };
+    }
+
+    public void ApplyFrom(Book other)
+    {
+        Title = other.Title;
+        Author = other.Author;
+        Year = other.Year;
+        Pages = other.Pages;
+        IsRead = other.IsRead;
+    }
 }

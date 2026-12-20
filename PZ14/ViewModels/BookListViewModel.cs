@@ -59,24 +59,44 @@ public partial class BookListViewModel : ObservableObject
     }
 
     [RelayCommand(CanExecute = nameof(HasSelection))]
-    private void DeleteBook()
+   
+    private async Task DeleteBook()
     {
         Book? book = SelectedBook;
         if (book == null)
             return;
 
-        if (_dialogService.Confirm($"Удалить книгу «{book.Title}»?", "Удаление"))
-            _repository.Remove(book);
+        if (!_dialogService.Confirm($"Удалить книгу «{book.Title}»?", "Удаление"))
+            return;
+
+        try
+        {
+            await _repository.RemoveAsync(book);
+        }
+        catch (Exception ex)
+        {
+            _dialogService.ShowError("Не удалось удалить книгу: " + ex.Message, "Ошибка базы данных");
+        }
     }
 
     [RelayCommand(CanExecute = nameof(HasSelection))]
-    private void ToggleRead()
+    private async Task ToggleRead()
     {
-        if (SelectedBook == null)
+        Book? book = SelectedBook;
+        if (book == null)
             return;
 
-        SelectedBook.IsRead = !SelectedBook.IsRead;
-        _repository.Update(SelectedBook);
+        Book updated = book.Copy();
+        updated.IsRead = !book.IsRead;
+
+        try
+        {
+            await _repository.UpdateAsync(updated);
+        }
+        catch (Exception ex)
+        {
+            _dialogService.ShowError("Не удалось сохранить изменение: " + ex.Message, "Ошибка базы данных");
+        }
     }
 
     private bool HasSelection()

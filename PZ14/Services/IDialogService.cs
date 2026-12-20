@@ -1,7 +1,7 @@
 namespace HomeLibrary.Services;
 
 /// <summary>
-/// Диалоговые окна для ViewModel. ViewModel не знает про MessageBox и окна WPF
+/// Диалоговые окна для ViewModel. ViewModel не знает про MessageBox и окна WPF, вспл окна
 /// </summary>
 public interface IDialogService
 {

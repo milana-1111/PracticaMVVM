@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace HomeLibrary.Services;
 
 /// <summary>
-/// Навигация между экранами: хранит текущую ViewModel и историю переходов
+/// Навигация между экранами: хранит текущую ViewModel и историю переходов, переключение экранов
 /// </summary>
 public interface INavigationService : INotifyPropertyChanged
 {

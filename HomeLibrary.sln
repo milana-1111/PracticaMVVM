@@ -1,11 +1,16 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37906.3 d17.14
+VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PZ13", "PZ13\PZ13.csproj", "{AD0CEAE9-B241-4454-882E-058A77938110}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PZ14", "PZ14\PZ14.csproj", "{5066BE26-3AC1-4DE8-BFA1-FAAC07CFF83D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{36D591C7-65C7-A0D1-1CBC-10CDE441BDC8}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HomeLibrary.Tests", "HomeLibrary.Tests\HomeLibrary.Tests.csproj", "{E8B3B161-49B9-4A6C-8938-D575CACAD7F3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -13,14 +18,14 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{AD0CEAE9-B241-4454-882E-058A77938110}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{AD0CEAE9-B241-4454-882E-058A77938110}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{AD0CEAE9-B241-4454-882E-058A77938110}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{AD0CEAE9-B241-4454-882E-058A77938110}.Release|Any CPU.Build.0 = Release|Any CPU
 		{5066BE26-3AC1-4DE8-BFA1-FAAC07CFF83D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{5066BE26-3AC1-4DE8-BFA1-FAAC07CFF83D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5066BE26-3AC1-4DE8-BFA1-FAAC07CFF83D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5066BE26-3AC1-4DE8-BFA1-FAAC07CFF83D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8B3B161-49B9-4A6C-8938-D575CACAD7F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8B3B161-49B9-4A6C-8938-D575CACAD7F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8B3B161-49B9-4A6C-8938-D575CACAD7F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8B3B161-49B9-4A6C-8938-D575CACAD7F3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

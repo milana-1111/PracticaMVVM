@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace HomeLibrary.Services;
 
 /// <summary>
-/// Реализация навигации. ViewModel экранов запрашиваются у контейнера сервисов, а не создаются через new
+/// Реализация навигации. ViewModel экранов запрашиваются у контейнера сервисов, а не создаются через new, переключение экранов
 /// </summary>
 public partial class NavigationService : ObservableObject, INavigationService
 {
